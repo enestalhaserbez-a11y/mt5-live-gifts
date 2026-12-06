@@ -228,7 +228,7 @@ window.addEventListener("resize",fit);
 function clock(){var d=new Date();$("time").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
 var ticks=0;
 function tick(){if(LIVE){var q=candles[candles.length-1],b=bid();if(q){q.c=b;q.h=Math.max(q.h,b);q.l=Math.min(q.l,b);if(srvT*1000>=q.t+900000){var nt=q.t+900000*Math.floor((srvT*1000-q.t)/900000);candles.push({t:nt,o:b,h:b,l:b,c:b})}}setQuotes();lists();draw()}}
-$("br").textContent=BR?"MT5 DEMO bağlantısı bekleniyor":"MT5 DEMO verileri için yerel bridge gerekli";clock();setInterval(clock,10000);fit();show("islem");setInterval(tick,500);setInterval(pollLive,400);
+$("br").textContent=BR?"MT5 bağlantısı kuruluyor…":"MT5 DEMO verileri için yerel bridge gerekli";pollLive();clock();setInterval(clock,10000);fit();show("islem");setInterval(tick,500);setInterval(pollLive,400);
 })();
 </script>
 </body>
