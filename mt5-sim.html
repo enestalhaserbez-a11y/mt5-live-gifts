@@ -118,7 +118,7 @@ function fmt(n){return n.toFixed(2)}
 var cv=$("cv"),cx=cv.getContext("2d");
 // geçmiş: ekran görüntüsündeki 44 mum (y piksellerinden fiyata çevrildi)
 // Candles are populated only from the live MT5 bridge.
-var BR=location.hostname==="localhost"||location.hostname==="127.0.0.1";
+var BR=true;
 function send(o){if(!BR||!LIVE)return;try{fetch("/event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)})}catch(e){}}
 var srvT=0,prevBid=0,dirUp=true,bridgeOk=false;
 function pollLive(){if(!BR)return;Promise.all([fetch("/price").then(function(r){return r.json()}),fetch("/account").then(function(r){return r.json()})]).then(function(v){var d=v[0],a=v[1];if(!d||!(d.bid>0)||!a||!a.connected){bridgeOk=false;LIVE=false;accountReady=false;window.mtAccount=null;price=null;candles=[];$("br").textContent="Canlı DEMO hesabı bekleniyor";lists();return}
