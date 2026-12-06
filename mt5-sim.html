@@ -137,7 +137,8 @@ window.onGift=function(name){if(!LIVE)return;for(var i=0;i<GIFTS.length;i++)if(G
 $("gifts").innerHTML=GIFTS.map(function(g,i){return '<button data-i="'+i+'">'+g[0]+" "+g[1]+"<small>"+g[2].toFixed(2)+" lot</small></button>"}).join("");
 $("gifts").onclick=function(e){var b=e.target.closest("button");if(b)gift(+b.dataset.i)};
 $("dir").onclick=function(e){var b=e.target.closest("button");if(!b)return;dirMode=b.dataset.d;[].forEach.call($("dir").children,function(x){x.classList.toggle("on",x===b)})};
-$("sell").onclick=function(){open("sell",lot)};$("buy").onclick=function(){open("buy",lot)};
+// Quote buttons are display-only; orders are created only by gift events.
+$("sell").onclick=function(){toast("İşlem için hediye seçin","#555")};$("buy").onclick=function(){toast("İşlem için hediye seçin","#555")};
 function setLot(v){lot=Math.max(0.01,Math.round(v*100)/100);$("lv").textContent=lotTxt()}
 $("lm").onclick=function(){setLot(lot-(lot>1?1:0.01))};$("lp").onclick=function(){setLot(lot+(lot>=1?1:0.01))};
 $("closeall").onclick=function(){positions.slice().forEach(function(p){close(p,"Manuel")})};
