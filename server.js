@@ -40,7 +40,7 @@ http.createServer((req,res)=>{
       try{
         const d=JSON.parse(b);
         if(d.bid>0&&d.ask>0)tick={bid:+d.bid,ask:+d.ask,t:+d.t};
-        if(d.account&&Array.isArray(d.positions)&&Array.isArray(d.history))account={...d.account,positions:d.positions,history:d.history,connected:true,updatedAt:Date.now()};
+        if(d.account){account={...(account||{}),...d.account,positions:Array.isArray(d.positions)?d.positions:(account?.positions||[]),history:Array.isArray(d.history)?d.history:(account?.history||[]),connected:true,updatedAt:Date.now()};} else if(d.bid>0&&d.ask>0){account={...(account||{}),connected:true,updatedAt:Date.now(),positions:account?.positions||[],history:account?.history||[]};}
       }catch(err){console.error("sync parse failed",err.message,b.slice(0,240));const p=b.split("|"),bid=+p[0],ask=+p[1],t=+p[2];if(bid>0&&ask>0)tick={bid,ask,t}}
       const out=q.join("\n");q=[];res.end(out);
     });
