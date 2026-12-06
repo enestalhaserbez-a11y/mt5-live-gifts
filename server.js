@@ -1,8 +1,9 @@
 const http=require("http"),fs=require("fs"),path=require("path"),crypto=require("crypto");
 const PORT=Number(process.env.PORT||3000);
 let q=[],tick={bid:0,ask:0,t:0},bars=[],account=null,liveDirection=null,seenEvents=new Set();
-const giftLots={rose:.01,"gül":.01,"parmak kalp":.02,donut:.05,panda:.1,aslan:.5,evren:1};
-function enqueueGift(name,eventId){const key=String(eventId||"");if(key&&seenEvents.has(key))return false;if(key){seenEvents.add(key);if(seenEvents.size>5000)seenEvents.delete(seenEvents.values().next().value)}const lot=giftLots[String(name||"").toLowerCase()];if(!lot||!liveDirection)return false;const id="gift"+Date.now().toString(36);q.push(`open|${id}|${liveDirection}|${lot}`);return true}
+const giftLots={rose:.01,"gül":.01,"finger heart":.02,"parmak kalp":.02,"heart me":.02,donut:.05,panda:.1,"lion":.5,aslan:.5,universe:1,evren:1};
+function giftKey(name){return String(name||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
+function enqueueGift(name,eventId){const key=String(eventId||"");if(key&&seenEvents.has(key))return false;if(key){seenEvents.add(key);if(seenEvents.size>5000)seenEvents.delete(seenEvents.values().next().value)}const lot=giftLots[giftKey(name)];if(!lot||!liveDirection)return false;const id="gift"+Date.now().toString(36);q.push(`open|${id}|${liveDirection}|${lot}`);return true}
 function body(req,cb){let b="";req.on("data",d=>{b+=d;if(b.length>2e6)req.destroy()});req.on("end",()=>cb(b))}
 function json(res,o){res.setHeader("Content-Type","application/json");res.setHeader("Cache-Control","no-store");res.end(JSON.stringify(o))}
 http.createServer((req,res)=>{
