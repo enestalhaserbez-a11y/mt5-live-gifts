@@ -1,0 +1,1 @@
+{"name":"mt5-live-gifts","private":true,"scripts":{"start":"node server.js"}}
