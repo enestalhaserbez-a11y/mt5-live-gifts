@@ -13,7 +13,7 @@
 html,body{height:100%}
 body{background:#000;color:#fff;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;display:flex;gap:24px;justify-content:center;align-items:center;padding:12px;flex-wrap:wrap;overflow:auto}
 #box{position:relative;flex:none}
-.phone{position:absolute;left:0;top:0;width:396px;height:858.67px;background:#000;border-radius:40px;overflow:hidden;transform-origin:0 0;border:1px solid #222;font-size:12px}
+.phone{position:absolute;left:0;top:0;width:396px;height:808.67px;background:#000;border-radius:40px;overflow:hidden;transform-origin:0 0;border:1px solid #222;font-size:12px}
 .abs{position:absolute}
 .c{transform:translate(-50%,-50%)}
 #time{left:75px;top:27px;font-size:17px;font-weight:600}
@@ -33,6 +33,8 @@ body{background:#000;color:#fff;font-family:-apple-system,"SF Pro Text","Helveti
 #dots{left:353.3px;top:737.7px;width:30px;height:30px;border-radius:50%;background:#2c2c2e;display:flex;gap:3px;align-items:center;justify-content:center;border:0}
 #dots i{width:3.6px;height:3.6px;border-radius:50%;background:#fff}
 #toast{left:198px;top:330px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;pointer-events:none;opacity:0;transform:translate(-50%,0);transition:opacity .25s,transform .25s;white-space:nowrap}
+#m15,.top-ic,#sell,#buy,#lm,#lp,#lv,#cv,#sym,.hl,#phone>svg:not([data-keep]){transform:translateY(-50px)}
+#phone>.pane,#pill{transform:translateY(-50px)}
 #toast.on{opacity:1;transform:translate(-50%,-12px)}
 .pane{position:absolute;left:0;top:0;width:396px;height:782px;background:#000;overflow:hidden;display:none}
 .sc{position:absolute;overflow:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
@@ -68,7 +70,7 @@ body{background:#000;color:#fff;font-family:-apple-system,"SF Pro Text","Helveti
 </head>
 <body>
 <div id="box"><div class="phone" id="phone">
-  <div class="abs" id="time">--:--</div>
+  <div class="abs" id="time" style="display:none">--:--</div>
   <svg class="abs" data-keep style="left:281px;top:19px" width="105" height="17" viewBox="0 0 105 17"><g fill="#fff"><rect x="0" y="10" width="4.4" height="6" rx="1"/><rect x="6.4" y="7" width="4.4" height="9" rx="1"/><rect x="12.8" y="4" width="4.4" height="12" rx="1"/><rect x="19.2" y="1" width="4.4" height="15" rx="1" opacity=".35"/></g><path d="M33 5.2a11 11 0 0 1 16 0M36 8.6a7 7 0 0 1 10 0M39.2 12a2.6 2.6 0 0 1 3.6 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" transform="translate(0 0)"/><circle cx="41" cy="14" r="1.6" fill="#fff"/><rect x="52" y="1" width="28.5" height="15" rx="4.6" fill="#555"/><rect x="52" y="1" width="9" height="15" rx="4.6" fill="#e0443a"/><text x="66" y="13" font-size="11.5" font-weight="700" fill="#fff" font-family="Arial">14</text><rect x="82" y="6" width="2" height="5" rx="1" fill="#555"/></svg>
   <div class="abs" id="m15">M15</div>
   <div class="abs c top-ic" style="left:159.3px">✛</div>
@@ -223,8 +225,8 @@ function draw(){if(cur!=="grafik")return;var k=S*(window.devicePixelRatio||1);cx
  cx.strokeStyle="#47474b";cx.lineWidth=.7;cx.beginPath();cx.moveTo(PW,0);cx.lineTo(PW,PH);cx.lineTo(0,PH);cx.stroke();
  cx.fillStyle="#4a948a";cx.fillRect(PW+2,yb-5.85,48.5,11.7);cx.fillStyle="#fff";cx.fillText(fmt(bid()),PW+5,yb+.3);
  cx.fillStyle="#58585c";cx.beginPath();cx.moveTo(LASTX-4.5,PH-1);cx.lineTo(LASTX+4.5,PH-1);cx.lineTo(LASTX,PH-7);cx.fill()}
-function fit(){var w=innerWidth,h=innerHeight,wide=w>=820,aw=wide?w-360:w-24,ah=h-24;S=Math.max(.5,Math.min(aw/396,ah/858.67,1.6));
- $("box").style.width=396*S+"px";$("box").style.height=858.67*S+"px";$("phone").style.transform="scale("+S+")";
+function fit(){var w=innerWidth,h=innerHeight,wide=w>=820,aw=wide?w-360:w-24,ah=h-24;S=Math.max(.5,Math.min(aw/396,ah/808.67,1.6));
+ $("box").style.width=396*S+"px";$("box").style.height=808.67*S+"px";$("phone").style.transform="scale("+S+")";
  var k=S*(window.devicePixelRatio||1);cv.width=Math.round(396*k);cv.height=Math.round(656*k);draw()}
 window.addEventListener("resize",fit);
 function clock(){var d=new Date();$("time").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
